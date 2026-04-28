@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hivon Blog — AI-Powered Blogging Platform
 
-## Getting Started
+A full-stack blogging platform built with Next.js 15, Supabase, and Google Gemini AI.
 
-First, run the development server:
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend + Backend | Next.js 15 (App Router) |
+| Authentication | Supabase Auth |
+| Database | Supabase (PostgreSQL) |
+| AI Integration | Google Gemini 1.5 Flash |
+| Styling | Tailwind CSS |
+| Deployment | Vercel / Netlify |
+
+## Features
+
+- Role-based access: **Author**, **Viewer**, **Admin**
+- AI-generated ~200-word summaries on every post (Google Gemini)
+- Search posts, pagination
+- Comments section
+- Admin dashboard
+- Dark glassmorphism UI
+
+## Project Setup
+
+### 1. Clone & Install
+
+```bash
+git clone <your-repo-url>
+cd hivon-blog
+npm install
+```
+
+### 2. Supabase Setup
+
+1. Create a project at [supabase.com](https://supabase.com)
+2. Run `supabase/schema.sql` in the SQL editor
+3. Copy your Project URL and anon key
+
+### 3. Google Gemini API
+
+1. Get a free API key at [aistudio.google.com](https://aistudio.google.com)
+
+### 4. Environment Variables
+
+Create `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+GEMINI_API_KEY=your_google_gemini_api_key
+```
+
+### 5. Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deployment (Vercel)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install -g vercel
+vercel --prod
+```
 
-## Learn More
+Add the three environment variables in Vercel dashboard under Project Settings → Environment Variables.
 
-To learn more about Next.js, take a look at the following resources:
+## AI Tool Used
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Built using **Kiro** (AI coding assistant) — used for scaffolding the full-stack architecture, generating component code, writing Supabase RLS policies, and integrating the Gemini API.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Role Permissions
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Role | Permissions |
+|------|------------|
+| Author | Create posts, edit own posts, view comments |
+| Viewer | View posts, read summaries, comment |
+| Admin | View all posts, edit any post, monitor comments |
